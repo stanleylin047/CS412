@@ -1,0 +1,13 @@
+{% extends "project/base.html" %}
+{% block title %}Upload Match | NextRally{% endblock %}
+{% block nav_matches %}aria-current="page"{% endblock %}
+{% block page_class %}page--form{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'project:match' %}">← Back to Matches</a>
+<header class="page-heading"><h1>Upload Match</h1></header>
+<form class="panel form-stack" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Upload Match</button>
+</form>
+{% endblock %}

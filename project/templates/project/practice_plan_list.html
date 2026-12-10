@@ -1,0 +1,32 @@
+{% extends "project/base.html" %}
+{% block title %}Practice Plans | NextRally{% endblock %}
+{% block nav_plans %}aria-current="page"{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>Practice Plans</h1>
+    <form method="post" action="{% url 'project:practice_plan_generate' %}">
+        {% csrf_token %}
+        <button type="submit">Generate Plans</button>
+    </form>
+</header>
+<section class="plan-section" aria-labelledby="active-plans-heading">
+    <h2 id="active-plans-heading">Active Plans</h2>
+    <div class="plan-grid">
+        {% for plan in active_plans %}
+            {% include "project/practice_plan_card.html" with plan=plan only %}
+        {% empty %}
+            <p class="empty">No active plans yet.</p>
+        {% endfor %}
+    </div>
+</section>
+<section class="plan-section" aria-labelledby="completed-plans-heading">
+    <h2 id="completed-plans-heading">Completed Plans</h2>
+    <div class="plan-grid">
+        {% for plan in completed_plans %}
+            {% include "project/practice_plan_card.html" with plan=plan only %}
+        {% empty %}
+            <p class="empty">No completed plans yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

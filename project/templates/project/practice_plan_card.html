@@ -1,0 +1,16 @@
+<article class="plan-card">
+    <header class="plan-card__header">
+        <h3>
+            <a href="{% url 'project:practice_plan_detail' plan.pk %}">
+                {{ plan.title }}
+            </a>
+        </h3>
+        <span class="status status--{{ plan.status }}">{{ plan.get_status_display }}</span>
+    </header>
+
+    {% if plan.origin == "generated" and plan.status == "active" %}
+    <p class="plan-card__share"><strong>{{ plan.loss_percentage|floatformat:1 }}%</strong> of tagged losses</p>
+    {% endif %}
+
+    <p class="plan-card__focus">{{ plan.training_focus }}</p>
+</article>

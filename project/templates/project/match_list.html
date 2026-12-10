@@ -1,0 +1,23 @@
+{% extends "project/base.html" %}
+{% block title %}Matches | NextRally{% endblock %}
+{% block nav_matches %}aria-current="page"{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>Matches</h1>
+    <a class="button" href="{% url 'project:match_create' %}">Upload Match</a>
+</header>
+<ul class="match-grid">
+    {% for match in object_list %}
+        <li>
+            <a class="match-card" href="{% url 'project:match_detail' match.pk %}">
+                <span class="match-card__date">{{ match.played_on|date:"M j, Y" }}</span>
+                <strong>vs. {{ match.opponent_name }}</strong>
+                {% if match.event_name %}<span>{{ match.event_name }}</span>{% endif %}
+                <span class="match-card__action">Review match <span aria-hidden="true">→</span></span>
+            </a>
+        </li>
+    {% empty %}
+        <li class="empty">No matches have been added yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

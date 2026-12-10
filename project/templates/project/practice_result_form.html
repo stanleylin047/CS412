@@ -1,0 +1,15 @@
+{% extends "project/base.html" %}
+{% block title %}Log Practice | NextRally{% endblock %}
+{% block nav_plans %}aria-current="page"{% endblock %}
+{% block page_class %}page--form{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'project:practice_plan_detail' plan.pk %}">← Back to Practice Plan</a>
+<header class="page-heading">
+    <div><h1>Log Practice</h1><p>{{ plan.title }}</p></div>
+</header>
+<form class="panel form-stack" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Practice</button>
+</form>
+{% endblock %}

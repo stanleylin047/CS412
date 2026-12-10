@@ -1,0 +1,45 @@
+{% extends "project/base.html" %}
+{% block title %}{{ plan.title }} | NextRally{% endblock %}
+{% block nav_plans %}aria-current="page"{% endblock %}
+{% block page_class %}page--reading{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'project:practice_plan_list' %}">← Back to Practice Plans</a>
+<header class="page-heading">
+    <div><h1>{{ plan.title }}</h1></div>
+    <span class="status status--{{ plan.status }}">{{ plan.get_status_display }}</span>
+</header>
+{% for message in messages %}
+    <p class="notice" role="status">{{ message }}</p>
+{% endfor %}
+<section class="panel focus-panel">
+    <h2>Training Focus</h2>
+    {{ plan.training_focus|linebreaks }}
+</section>
+<section class="history-section" aria-labelledby="history-heading">
+    <div class="section-heading">
+        <h2 id="history-heading">Practice History</h2>
+        <div class="actions">
+            <a class="button" href="{% url 'project:practice_result_create' plan.pk %}">Log Practice</a>
+            {% if plan.status == "active" %}
+                <form method="post" action="{% url 'project:practice_plan_complete' plan.pk %}">
+                    {% csrf_token %}
+                    <button class="button--secondary" type="submit">Mark Complete</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+    <ul class="record-list">
+        {% for result in practice_results %}
+            <li>
+                <div class="record-heading">
+                    <time datetime="{{ result.practiced_at|date:'Y-m-d' }}">{{ result.practiced_at|date:"M j, Y" }}</time>
+                    <strong>{{ result.duration_minutes }} min</strong>
+                </div>
+                {% if result.notes %}<p>{{ result.notes }}</p>{% endif %}
+            </li>
+        {% empty %}
+            <li class="empty">No practice sessions logged yet.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
